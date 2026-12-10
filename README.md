@@ -276,6 +276,18 @@ The Streamlit application contains six main sections:
 
 ![Before vs After Comparison](screenshots/before_after.png)
 
+### ML Readiness
+
+![ML readiness](screenshots/ml_readiness.png)
+
+### Recommendations
+
+![Recommendations](screenshots/recommendations.png)
+
+### AI Advice
+
+![AI Advice](screenshots/ai_advice.png)
+
 ## System Architecture
 
 ```text
@@ -415,7 +427,7 @@ The scoring framework is heuristic. Its weights and classification thresholds ar
 
 ### Prerequisites
 
-- Python (TODO: Specify the Python version used in the development environment.)
+- Python 3.13.1
 - pip
 - Git
 
@@ -425,7 +437,7 @@ A Google Gemini API key is optional and is only required for Gemini-generated ad
 
 Package versions are pinned in `requirements.txt`.
 
-**TODO:** Confirm whether all reported experiments use a fixed random seed of 42.
+All reported experiments use a fixed random seed of 42.
 
 ### Step 1: Clone the Repository
 
@@ -938,7 +950,7 @@ The experimental evaluation revealed several important findings:
 2. **Correcting data type inconsistencies may improve predictive performance.**  
    In the Telco Customer Churn experiment, correcting the `TotalCharges` data type and imputing missing values produced a modest improvement in held-out Macro F1 (approximately +0.012 for Logistic Regression). This gain is smaller than the fold-to-fold cross-validation standard deviation (approximately 0.02), so the improvement should be treated as suggestive rather than conclusive.
 
-   **TODO:** Confirm whether `TotalCharges` was treated as a categorical feature in the original preprocessing pipeline before adding this as a possible explanation for the observed improvement.
+   `TotalCharges` was treated as a categorical feature in the original preprocessing pipeline.
 
 3. **Identifier exclusion produces dataset-dependent results.**  
    Excluding identifiers improved some metrics in the Telco experiment but slightly reduced held-out performance in the Taiwan experiment.
@@ -1003,7 +1015,10 @@ intelligent-data-quality-analyzer/
 └── screenshots/
     ├── overview.png
     ├── score.png
-    └── before_after.png
+    ├── before_after.png
+    ├── ml_readiness.png
+    ├── recommendations.png
+    └──ai_advice.png
 ```
 
 ### Module Responsibilities
